@@ -1,0 +1,29 @@
+# 进化队列 - 待处理改进项
+# 更新时间：2026-04-02
+
+pending_improvements: []
+
+# 格式说明
+# pending_improvements 列表项格式：
+# - model_id: 模型ID
+#   issue_type: 问题类型 (timeout/format_error/content_error)
+#   severity: 严重程度 (minor/moderate/severe)
+#   occurrences: 发生次数
+#   suggested_actions: 建议行动
+#   status: pending/approved/rejected/in_progress
+#   created_at: 创建时间
+#   reviewed_by: 审核人 (执法部/Sean)
+#   notes: 备注
+
+# 示例
+# - model_id: qwen
+#   issue_type: format_error
+#   severity: moderate
+#   occurrences: 3
+#   suggested_actions:
+#     - add_review_restriction
+#     - training_flag
+#   status: pending
+#   created_at: 2026-04-02T15:00:00+08:00
+#   reviewed_by: null
+#   notes: 连续3次输出格式不符合规范

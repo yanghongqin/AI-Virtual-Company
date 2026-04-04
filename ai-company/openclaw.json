@@ -1,0 +1,51 @@
+{
+  "agents": {
+    "list": [
+      {
+        "id": "huazhishu",
+        "name": "花枝鼠",
+        "default": true,
+        "workspace": "/mnt/d/yanghongqin/AI/有意思的项目/AI虚拟公司_v2",
+        "model": "custom-coding-dashscope-aliyuncs-com/glm-5"
+      },
+      {
+        "id": "enforcement",
+        "name": "执法部",
+        "workspace": "/mnt/d/yanghongqin/AI/有意思的项目/AI虚拟公司_v2/执法部",
+        "model": "custom-coding-dashscope-aliyuncs-com/glm-5"
+      }
+    ],
+    "bindings": [
+      {
+        "agentId": "huazhishu",
+        "match": {
+          "channel": "feishu"
+        }
+      }
+    ],
+    "defaults": {
+      "subagents": {
+        "runTimeoutSeconds": 1800,
+        "archiveAfterMinutes": 30
+      }
+    }
+  },
+
+  "cron": [
+    {
+      "id": "enforcement-check",
+      "schedule": "0 22 * * *",
+      "agentId": "enforcement",
+      "prompt": "执行每日追责检查：扫描档案室/tasks/ 分析错误、更新绩效、生成进化建议。"
+    }
+  ],
+
+  "session": {
+    "costAlerts": {
+      "enabled": true,
+      "dailyLimit": 10.0,
+      "weeklyLimit": 50.0,
+      "monthlyLimit": 200.0
+    }
+  }
+}

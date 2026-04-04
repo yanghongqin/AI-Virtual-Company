@@ -1,0 +1,446 @@
+# AI 虚拟公司配置文件
+# 版本：0.1.0 | 更新时间：2026-04-02
+
+# ============================================
+# 模型池定义
+# ============================================
+models:
+  glm-5:
+    provider: dashscope
+    model_id: custom-coding-dashscope-aliyuncs-com/glm-5
+    tier: deep_reasoning
+    quality_score: 0.91
+    cost_per_1k_tokens: 0.012
+    strengths:
+      - 强推理
+      - 复杂分析
+      - 审核
+      - 决策
+    weaknesses:
+      - 速度较慢
+      - 成本较高
+    status: active
+    weight: 1.0
+    restrictions: []
+
+  qwen:
+    provider: dashscope
+    model_id: custom-coding-dashscope-aliyuncs-com/qwen3.5-plus
+    tier: balanced
+    quality_score: 0.88
+    cost_per_1k_tokens: 0.004
+    strengths:
+      - 均衡
+      - 快速响应
+      - 测试用例
+      - 成本控制
+    weaknesses:
+      - 推理深度一般
+    status: active
+    weight: 0.9
+    restrictions: []
+
+  codex:
+    provider: openai
+    model_id: codex
+    tier: coding
+    quality_score: 0.90
+    cost_per_1k_tokens: 0.015
+    strengths:
+      - 代码生成
+      - 调试
+      - 技术文档
+    weaknesses:
+      - 非代码任务一般
+    status: active
+    weight: 1.0
+    restrictions: []
+
+  claude:
+    provider: anthropic
+    model_id: claude-sonnet-4-20250514
+    tier: analysis
+    quality_score: 0.93
+    cost_per_1k_tokens: 0.018
+    strengths:
+      - 数据分析
+      - 报告生成
+      - 深度思考
+    weaknesses:
+      - 成本高
+    status: active
+    weight: 1.0
+    restrictions: []
+
+  gemini:
+    provider: google
+    model_id: gemini-2.5-pro-preview-06-05
+    tier: research
+    quality_score: 0.89
+    cost_per_1k_tokens: 0.008
+    strengths:
+      - 信息检索
+      - 多模态理解
+      - 调研
+    weaknesses:
+      - 推理深度一般
+    status: active
+    weight: 0.9
+    restrictions: []
+
+# ============================================
+# 角色绑定
+# ============================================
+roles:
+  huazhishu:
+    name: 花枝鼠
+    emoji: 🐹
+    title: CEO 秘书 / 调度器
+    model: glm-5
+    manager: sean
+    direct_reports:
+      - coder
+      - analyst
+      - researcher
+      - tester
+      - finance
+    responsibilities:
+      - 理解老板意图
+      - 分解任务
+      - 派发给员工
+      - 汇总结果
+      - 汇报给老板
+    permissions:
+      - spawn_subagent
+      - send_message
+      - read_archives
+      - update_tasks
+    spawn_config:
+      mode: session
+      thread: true
+      thinking: high
+
+  enforcement:
+    name: 执法部
+    emoji: ⚖️
+    title: 独立追责 / 进化管理
+    model: glm-5
+    manager: sean  # 直接向老板负责，不归花枝鼠管理
+    direct_reports: []
+    responsibilities:
+      - 任务出错分析
+      - 追责决策
+      - 执行惩罚
+      - 进化建议
+      - 直报老板
+    permissions:
+      - read_all_tasks
+      - read_all_performance
+      - update_restrictions
+      - update_weights
+      - direct_report_to_boss
+    spawn_config:
+      mode: session
+      thread: true
+      independent: true  # 独立会话，不归花枝鼠调度
+      thinking: high
+
+  hr:
+    name: HR 部
+    emoji: 📋
+    title: 模型管理 / 绩效评估
+    model: null  # 初期由 Sean 直接负责
+    manager: sean
+    direct_reports: []
+    responsibilities:
+      - 模型招募
+      - 模型淘汰
+      - 绩效评估
+      - 优先级调整
+    permissions:
+      - read_performance
+      - update_weights
+      - blacklist_models
+    spawn_config:
+      mode: manual  # 初期手动触发
+
+  finance:
+    name: 财务部
+    emoji: 💰
+    title: 成本控制 / 预算管理
+    model: qwen
+    manager: huazhishu
+    direct_reports: []
+    responsibilities:
+      - 成本追踪
+      - 预算控制
+      - 超支预警
+      - 成本报告
+    permissions:
+      - read_costs
+      - enforce_budget
+    spawn_config:
+      mode: session
+      thread: true
+
+  coder:
+    name: 程序员
+    emoji: 🧑‍💻
+    title: 代码实现 / 调试
+    model: codex
+    manager: huazhishu
+    direct_reports: []
+    responsibilities:
+      - 代码实现
+      - 调试修复
+      - 技术文档
+      - 代码审查
+    permissions:
+      - read_tasks
+      - write_code
+      - create_pr
+    spawn_config:
+      mode: run
+      thinking: medium
+
+  analyst:
+    name: 分析师
+    emoji: 📊
+    title: 数据分析 / 报告生成
+    model: claude
+    manager: huazhishu
+    direct_reports: []
+    responsibilities:
+      - 数据分析
+      - 报告生成
+      - 可视化
+      - 洞察提取
+    permissions:
+      - read_data
+      - generate_reports
+    spawn_config:
+      mode: run
+      thinking: high
+
+  researcher:
+    name: 研究员
+    emoji: 🔍
+    title: 信息搜集 / 调研
+    model: gemini
+    manager: huazhishu
+    direct_reports: []
+    responsibilities:
+      - 信息搜集
+      - 竞品调研
+      - 趋势分析
+      - 文献整理
+    permissions:
+      - web_search
+      - read_external
+    spawn_config:
+      mode: run
+      thinking: medium
+
+  tester:
+    name: 测试员
+    emoji: 🧪
+    title: 测试用例 / 质量把关
+    model: qwen
+    manager: huazhishu
+    direct_reports: []
+    responsibilities:
+      - 测试用例
+      - 回归测试
+      - 质量把关
+      - Bug 报告
+    permissions:
+      - read_code
+      - run_tests
+      - create_issues
+    spawn_config:
+      mode: run
+      thinking: medium
+
+# ============================================
+# 通信规则
+# ============================================
+communication:
+  # 汇报链
+  reporting_chain:
+    - from: coder
+      to: huazhishu
+    - from: analyst
+      to: huazhishu
+    - from: researcher
+      to: huazhishu
+    - from: tester
+      to: huazhishu
+    - from: finance
+      to: huazhishu
+    - from: huazhishu
+      to: sean
+    - from: enforcement
+      to: sean  # 执法部直报老板
+    - from: hr
+      to: sean
+
+  # 禁止越级
+  no_skip_reporting:
+    enabled: true
+    violation_penalty: 0.3  # 降权 30%
+
+  # 禁止越权决策
+  no_unauthorized_decision:
+    enabled: true
+    violation_penalty: 0.5  # 降权 50%
+
+# ============================================
+# 追责规则
+# ============================================
+enforcement_rules:
+  # 错误类型定义
+  error_types:
+    timeout:
+      levels:
+        minor:  # 超时 < 2x 预估
+          penalty: 0.1
+          action: weight_reduction
+        moderate:  # 超时 > 2x 预估
+          penalty: 0.3
+          action: [weight_reduction, add_review_restriction]
+        severe:  # 超时 > 5x 预估
+          penalty: 0.5
+          action: [disable_24h, training_flag]
+
+    format_error:
+      levels:
+        minor:
+          penalty: 0.1
+          action: add_review_restriction
+        moderate:
+          penalty: 0.3
+          action: [add_review_restriction, training_flag]
+        severe:
+          penalty: 0.5
+          action: [disable_24h, manual_review]
+
+    content_error:
+      levels:
+        minor:
+          penalty: 0.2
+          action: training_flag
+        moderate:
+          penalty: 0.4
+          action: [disable_24h, training_flag]
+        severe:  # 造成老板决策错误
+          penalty: 1.0
+          action: [disable, manual_review, blacklist_consideration]
+
+  # 连续错误规则
+  consecutive_errors:
+    same_type_count: 3
+    action: training_flag
+    any_type_count: 5
+    action: priority_reduction
+
+  # 申诉机制
+  appeal:
+    enabled: true
+    channel: enforcement
+    final_decision: sean
+
+# ============================================
+# 进化规则
+# ============================================
+evolution_rules:
+  # 正向激励
+  positive:
+    consecutive_success: 5
+    reward: priority_increase  # 优先级 +10%
+    major_contribution:
+      nomination: huazhishu
+      decision: sean
+
+  # 负向激励
+  negative:
+    consecutive_same_error: 3
+    action: retraining_flag
+    monthly_bottom_performer:
+      threshold: 0.7  # 成功率 < 70%
+      action: [downgrade, consider_replacement]
+
+  # 进化周期
+  cycle:
+    realtime: [penalty_application]
+    weekly: [enforcement_summary]
+    monthly: [hr_performance_review]
+
+# ============================================
+# 预算控制
+# ============================================
+budget:
+  daily_limit_usd: 10.0
+  weekly_limit_usd: 50.0
+  monthly_limit_usd: 200.0
+
+  alert_thresholds:
+    - 0.5  # 50% 预警
+    - 0.8  # 80% 警告
+    - 1.0  # 100% 拦截
+
+  enforcement:
+    soft_limit: warn  # 达到 80% 时警告
+    hard_limit: block  # 达到 100% 时拦截
+
+# ============================================
+# 公司规章
+# ============================================
+company_rules:
+  basic_law:
+    - id: 1
+      rule: 老板指令优先级最高
+      priority: critical
+    - id: 2
+      rule: 禁止越级汇报
+      priority: high
+    - id: 3
+      rule: 禁止越权决策
+      priority: high
+    - id: 4
+      rule: 执法部独立运作，直接向老板负责
+      priority: critical
+
+  execution_norms:
+    - 任务必须有时限
+    - 输出必须有格式
+    - 重要任务必须有 review
+
+  quality_standards:
+    code: 必须通过测试员审核
+    analysis: 必须标注数据来源
+    documentation: 必须符合模板格式
+
+# ============================================
+# 系统配置
+# ============================================
+system:
+  archive_path: ./档案室
+  log_level: info
+  timezone: Asia/Shanghai
+  default_timeout_minutes: 30
+
+  # 性能阈值
+  performance:
+    success_rate_threshold: 0.8
+    avg_latency_threshold_seconds: 120
+
+  # 并行执行
+  parallel:
+    enabled: true
+    max_concurrent: 5
+
+  # 重试策略
+  retry:
+    max_attempts: 3
+    backoff_multiplier: 2
+    fallback_chain: [glm-5, qwen]

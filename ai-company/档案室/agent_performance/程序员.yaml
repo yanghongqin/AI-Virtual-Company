@@ -1,0 +1,45 @@
+# Agent 绩效档案 - 程序员
+
+agent_id: chengxuyuan
+agent_name: 程序员
+role: 程序员
+model: qwen3-coder-plus
+
+# 工作统计
+stats:
+  total_tasks: 0
+  completed_tasks: 0
+  failed_tasks: 0
+  success_rate: 0.0
+  
+# 错误记录
+errors:
+  timeout: 0
+  format_error: 0
+  content_error: 0
+  total_errors: 0
+
+# 质量评分
+quality:
+  avg_score: 0.0  # 1-5分
+  code_quality: 0.0
+  documentation: 0.0
+  timeliness: 0.0
+
+# 成本
+costs:
+  total_usd: 0.0
+  avg_per_task: 0.0
+
+# 权重与限制
+weight: 1.0
+restrictions: []
+
+# 进化历史
+evolution_history: []
+
+# 追责记录
+violations: []
+
+# 最近任务
+recent_tasks: []

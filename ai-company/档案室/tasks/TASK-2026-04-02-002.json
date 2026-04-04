@@ -1,0 +1,40 @@
+{
+  "task_id": "TASK-2026-04-02-002",
+  "from": "Sean",
+  "dispatcher": "花枝鼠",
+  "description": "测试花枝鼠调度脚本功能",
+  "complexity": "low",
+  "deadline_minutes": 30,
+  "assignees": [
+    {
+      "role_key": "coder",
+      "role_name": "程序员",
+      "model": "codex",
+      "subtask_order": 1,
+      "status": "pending",
+      "spawn_config": {
+        "task": "\n你是 程序员 🧑‍💻，AI 虚拟公司的 代码实现 / 调试。\n\n职责：\n- 代码实现\n- 调试修复\n- 技术文档\n- 代码审查\n\n上级：huazhishu\n权限：- read_tasks\n- write_code\n- create_pr\n\n当前任务：\n测试花枝鼠调度脚本功能\n\n要求：\n1. 按职责完成分配的子任务\n2. 输出必须符合格式规范\n3. 完成后向花枝鼠汇报\n\n请开始执行。\n",
+        "label": "程序员-1627",
+        "thinking": "medium",
+        "mode": "run",
+        "model": "codex"
+      }
+    }
+  ],
+  "status": "dispatched",
+  "created_at": "2026-04-02T16:27:27.263174",
+  "completed_at": null,
+  "result": null,
+  "performance": {},
+  "issues": [],
+  "cost_usd": 0.0,
+  "spawn_commands": [
+    {
+      "role": "程序员",
+      "model": "codex",
+      "command": "openclaw session spawn --model codex --mode run --thinking medium --label \"程序员-1627\" --stdin",
+      "task_content": "\n你是 程序员 🧑‍💻，AI 虚拟公司的 代码实现 / 调试。\n\n职责：\n- 代码实现\n- 调试修复\n- 技术文档\n- 代码审查\n\n上级：huazhishu\n权限：- read_tasks\n- write_code\n- create_pr\n\n当前任务：\n测试花枝鼠调度脚本功能\n\n要求：\n1. 按职责完成分配的子任务\n2. 输出必须符合格式规范\n3. 完成后向花枝鼠汇报\n\n请开始执行。\n"
+    }
+  ],
+  "notes": []
+}

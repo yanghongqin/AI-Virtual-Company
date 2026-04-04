@@ -1,0 +1,43 @@
+# GLM-5 模型绩效档案
+# 更新时间：2026-04-02
+
+model_id: glm-5
+provider: dashscope
+status: active
+
+# 绩效指标
+performance:
+  success_rate: 1.0  # 初始值
+  avg_latency_seconds: 45
+  total_tasks: 0
+  successful_tasks: 0
+  failed_tasks: 0
+
+# 错误统计
+errors:
+  timeout: 0
+  format_error: 0
+  content_error: 0
+
+# 权重与限制
+weight: 1.0
+restrictions: []
+
+# 承担角色
+assigned_roles:
+  - huazhishu
+  - enforcement
+
+# 成本记录
+costs:
+  total_usd: 0.0
+  last_30_days_usd: 0.0
+
+# 进化历史
+evolution_history:
+  - date: 2026-04-02
+    event: 模型加入公司
+    action: 初始化
+
+# 备注
+notes: 强推理模型，适用于复杂分析、审核、决策类任务

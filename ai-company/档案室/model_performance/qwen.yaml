@@ -1,0 +1,31 @@
+assigned_roles:
+- tester
+- finance
+costs:
+  last_30_days_usd: 0.0
+  total_usd: 0.0
+errors:
+  content_error: 0
+  format_error: 0
+  timeout: 1
+evolution_history:
+- action: 初始化
+  date: 2026-04-02
+  event: 模型加入公司
+- action: 权重 0.9 → 0.6000000000000001, 限制 +['weight_reduction', 'add_review_restriction']
+  date: '2026-04-02'
+  event: '追责: timeout (moderate)'
+model_id: qwen
+notes: 均衡型模型，快速响应，成本低，适用于测试、成本控制类任务
+performance:
+  avg_latency_seconds: 12
+  failed_tasks: 0
+  success_rate: 1.0
+  successful_tasks: 0
+  total_tasks: 0
+provider: dashscope
+restrictions:
+- weight_reduction
+- add_review_restriction
+status: active
+weight: 0.6000000000000001

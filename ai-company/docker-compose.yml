@@ -1,0 +1,38 @@
+# AI 虚拟公司 - Docker Compose 配置
+# 版本: 0.1.0
+
+services:
+  openclaw:
+    build:
+      context: /home/yanghq
+      dockerfile: /home/yanghq/.openclaw/workspace/AI虚拟公司_v2/Dockerfile
+    container_name: ai-company-openclaw
+    restart: unless-stopped
+    ports:
+      - "18789:18789"  # Gateway
+      - "18790:18790"  # Dashboard
+    volumes:
+      - ./workspace:/app/workspace
+      - openclaw-data:/app/data
+      - openclaw-logs:/app/logs
+    environment:
+      - OPENCLAW_GATEWAY_PORT=18789
+      - TZ=Asia/Shanghai
+    networks:
+      - ai-company
+
+  # 可选：飞书机器人 (需要配置)
+  # feishu-bot:
+  #   image: your-feishu-bot-image
+  #   depends_on:
+  #     - openclaw
+  #   environment:
+  #     - OPENCLAW_URL=http://openclaw:18789
+
+volumes:
+  openclaw-data:
+  openclaw-logs:
+
+networks:
+  ai-company:
+    driver: bridge
