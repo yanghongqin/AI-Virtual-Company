@@ -1,0 +1,15 @@
+{
+  "id": "entity-model-codex",
+  "type": "entity",
+  "name": "codex",
+  "summary": "model类型的实体：codex",
+  "content": "model: codex",
+  "memory_type": "entity",
+  "canonical_name": "codex",
+  "entity_type": "model",
+  "metadata": {
+    "entity_type": "model",
+    "entity_name": "codex"
+  },
+  "created_at": "2026-04-04T10:42:30.219Z"
+}

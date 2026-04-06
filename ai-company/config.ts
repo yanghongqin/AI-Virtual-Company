@@ -12,35 +12,35 @@ const defaultConfig: CompanyConfig = {
       id: 'programmer',
       name: '程序员',
       role: '程序员',
-      model: 'qwen3.5-plus',
+      model: '',
       capabilities: ['coding', 'debugging', 'testing']
     },
     {
       id: 'analyst',
       name: '分析师',
       role: '分析师',
-      model: 'MiniMax-M2.5',
+      model: '',
       capabilities: ['analysis', 'planning', 'research']
     },
     {
       id: 'researcher',
       name: '研究员',
       role: '研究员',
-      model: 'kimi-k2.5',
+      model: '',
       capabilities: ['research', 'information retrieval', 'data gathering']
     },
     {
       id: 'tester',
       name: '测试员',
       role: '测试员',
-      model: 'qwen3.5-plus',
+      model: '',
       capabilities: ['testing', 'validation', 'verification']
     },
     {
       id: 'finance',
       name: '财务',
       role: '财务',
-      model: 'glm-5',
+      model: '',
       capabilities: ['cost calculation', 'budget tracking', 'financial analysis']
     }
   ]

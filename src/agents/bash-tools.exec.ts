@@ -29,6 +29,7 @@ import {
   execSchema,
   validateHostEnv,
 } from "./bash-tools.exec-runtime.js";
+import { evaluateHighRiskActionSync } from "../infra/execution-permission-mode.js";
 import type {
   ExecElevatedDefaults,
   ExecToolDefaults,
@@ -327,7 +328,25 @@ export function createExecTool(
       const configuredAsk = defaults?.ask ?? "on-miss";
       const requestedAsk = normalizeExecAsk(params.ask);
       let ask = maxAsk(configuredAsk, requestedAsk ?? configuredAsk);
-      const bypassApprovals = elevatedRequested && elevatedMode === "full";
+      let bypassApprovals = elevatedRequested && elevatedMode === "full";
+
+      const permissionDecision = evaluateHighRiskActionSync({
+        actionType: "shell_command",
+        content: params.command,
+        workingDirectory: defaults?.cwd ?? process.cwd(),
+        riskLevel: "critical",
+      });
+      if (permissionDecision.requiresApproval) {
+        ask = "always";
+        // Sandbox host has no approval round-trip; route through gateway approval pipeline.
+        if (host === "sandbox") {
+          host = "gateway";
+          warnings.push(
+            "Execution permission mode is approval_required; rerouted exec host to gateway for approval.",
+          );
+        }
+        bypassApprovals = false;
+      }
       if (bypassApprovals) {
         ask = "off";
       }

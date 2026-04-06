@@ -1,0 +1,19 @@
+{
+  "id": "TASK-2026-04-02-002",
+  "type": "episode",
+  "name": "TASK-2026-04-02-002",
+  "summary": "测试花枝鼠调度脚本功能",
+  "content": "{\n  \"task_id\": \"TASK-2026-04-02-002\",\n  \"from\": \"Sean\",\n  \"dispatcher\": \"花枝鼠\",\n  \"description\": \"测试花枝鼠调度脚本功能\",\n  \"assignees\": [\n    {\n      \"role_key\": \"coder\",\n      \"role_name\": \"程序员\",\n      \"model\": \"codex\",\n      \"subtask_order\": 1,\n      \"status\": \"pending\",\n      \"spawn_config\": {\n        \"task\": \"\\n你是 程序员 🧑‍💻，AI 虚拟公司的 代码实现 / 调试。\\n\\n职责：\\n- 代码实现\\n- 调试修复\\n- 技术文档\\n- 代码审查\\n\\n上级：huazhishu\\n权限：- read_tasks\\n- write_code\\n- create_pr\\n\\n当前任务：\\n测试花枝鼠调度脚本功能\\n\\n要求：\\n1. 按职责完成分配的子任务\\n2. 输出必须符合格式规范\\n3. 完成后向花枝鼠汇报\\n\\n请开始执行。\\n\",\n        \"label\": \"程序员-1627\",\n        \"thinking\": \"medium\",\n        \"mode\": \"run\",\n        \"model\": \"codex\"\n      }\n    }\n  ],\n  \"status\": \"dispatched\",\n  \"result\": null,\n  \"performance\": {},\n  \"issues\": [],\n  \"cost_usd\": 0,\n  \"notes\": []\n}",
+  "status": "dispatched",
+  "memory_type": "task",
+  "metadata": {
+    "original_task_id": "TASK-2026-04-02-002",
+    "from": "Sean",
+    "dispatcher": "花枝鼠",
+    "created_at": "2026-04-02T16:27:27.263174",
+    "completed_at": null,
+    "cost_usd": 0,
+    "complexity": "low"
+  },
+  "created_at": "2026-04-02T16:27:27.263174"
+}

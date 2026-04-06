@@ -1,0 +1,7 @@
+{
+  "id": "INTEGRATION-EDGE-001",
+  "source_id": "INTEGRATION-EP-001",
+  "target_id": "INTEGRATION-ENT-001",
+  "relationship": "involves_entity",
+  "edge_text": "integration test edge"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "INTEGRATION-EP-001",
+  "type": "episode",
+  "name": "集成测试任务",
+  "summary": "测试完整流程",
+  "content": "这是一个端到端集成测试任务",
+  "status": "testing",
+  "memory_type": "episodic",
+  "metadata": {
+    "integration_test": true
+  },
+  "created_at": "2026-04-04T19:00:00+08:00"
+}

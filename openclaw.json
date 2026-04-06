@@ -1,0 +1,25 @@
+{
+  "executionPermissionMode": "approval_required",
+  "openclawPath": "/home/yanghq/workspace/AI-Virtual-Company/.openclaw-home",
+  "workspacePath": "/home/yanghq/workspace/AI-Virtual-Company",
+  "archivePath": "/home/yanghq/workspace/AI-Virtual-Company/ai-company/档案室/archives",
+  "logPath": "/home/yanghq/workspace/AI-Virtual-Company/ai-company/档案室/logs",
+  "apiBaseUrl": "http://127.0.0.1:3100",
+  "defaultModel": "glm-5",
+  "multiAgentEnabled": true,
+  "archiveEnabled": true,
+  "governanceEnabled": true,
+  "agents": {
+    "list": [
+      {
+        "id": "agent-main",
+        "name": "花枝鼠",
+        "model": "modelstudio/glm-5",
+        "provider": "openai",
+        "apiKey": "sk-sp-936d68a4b2ee449f9e4d8bb1a2ac3f99",
+        "baseUrl": "https://coding.dashscope.aliyuncs.com/v1",
+        "disabled": false
+      }
+    ]
+  }
+}

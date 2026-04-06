@@ -1,0 +1,116 @@
+{
+  "id": "TASK-1775373949171-v9ms86",
+  "title": "https://mp.weixin.qq.com/s/6vRe448c-xxwPQoID0oUGA分",
+  "input": "https://mp.weixin.qq.com/s/6vRe448c-xxwPQoID0oUGA分析这篇文章",
+  "type": "medium",
+  "status": "completed",
+  "createdAt": 1775373949173,
+  "updatedAt": 1775373955039,
+  "archived": true,
+  "events": [
+    {
+      "id": "EVT-TASK-1775373949171-v9ms86-001",
+      "taskId": "TASK-1775373949171-v9ms86",
+      "type": "task_created",
+      "timestamp": 1775373949174,
+      "message": "任务已创建: https://mp.weixin.qq.com/s/6vRe448c-xxwPQoID0oUGA分",
+      "data": {
+        "priority": "medium",
+        "type": "medium"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775373949171-v9ms86-002",
+      "taskId": "TASK-1775373949171-v9ms86",
+      "type": "task_routed",
+      "timestamp": 1775373949685,
+      "message": "任务已路由，类型: medium",
+      "data": {
+        "routedTo": "medium"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775373949171-v9ms86-003",
+      "taskId": "TASK-1775373949171-v9ms86",
+      "type": "agent_assigned",
+      "timestamp": 1775373949991,
+      "agent": "花枝鼠",
+      "message": "已分配给 花枝鼠",
+      "data": {
+        "agent": "花枝鼠"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775373949171-v9ms86-004",
+      "taskId": "TASK-1775373949171-v9ms86",
+      "type": "execution_started",
+      "timestamp": 1775373950991,
+      "agent": "花枝鼠",
+      "message": "花枝鼠 开始执行任务",
+      "data": {
+        "input": "https://mp.weixin.qq.com/s/6vRe448c-xxwPQoID0oUGA分析这篇文章"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775373949171-v9ms86-005",
+      "taskId": "TASK-1775373949171-v9ms86",
+      "type": "execution_progress",
+      "timestamp": 1775373952495,
+      "agent": "花枝鼠",
+      "message": "正在处理...",
+      "data": {
+        "progress": 50
+      }
+    },
+    {
+      "id": "EVT-TASK-1775373949171-v9ms86-006",
+      "taskId": "TASK-1775373949171-v9ms86",
+      "type": "validation_started",
+      "timestamp": 1775373954007,
+      "agent": "验证器",
+      "message": "开始验证结果"
+    },
+    {
+      "id": "EVT-TASK-1775373949171-v9ms86-007",
+      "taskId": "TASK-1775373949171-v9ms86",
+      "type": "validation_completed",
+      "timestamp": 1775373954325,
+      "agent": "验证器",
+      "message": "验证通过",
+      "data": {
+        "valid": true
+      }
+    },
+    {
+      "id": "EVT-TASK-1775373949171-v9ms86-008",
+      "taskId": "TASK-1775373949171-v9ms86",
+      "type": "task_completed",
+      "timestamp": 1775373954527,
+      "message": "任务执行完成",
+      "data": {
+        "duration": 5152,
+        "agents": [
+          "花枝鼠"
+        ]
+      }
+    },
+    {
+      "id": "EVT-TASK-1775373949171-v9ms86-009",
+      "taskId": "TASK-1775373949171-v9ms86",
+      "type": "task_archived",
+      "timestamp": 1775373955039,
+      "message": "任务已归档",
+      "data": {
+        "archivedAt": 1775373955038
+      }
+    }
+  ],
+  "participatingAgents": [
+    "花枝鼠"
+  ],
+  "currentAgent": "花枝鼠",
+  "result": "任务 \"https://mp.weixin.qq.com/s/6vRe448c-xxwPQoID0oUGA分\" 已完成。\n\n执行者：花枝鼠\n输入：https://mp.weixin.qq.com/s/6vRe448c-xxwPQoID0oUGA分析这篇文章\n结果：成功",
+  "summary": "https://mp.weixin.qq.com/s/6vRe448c-xxwPQoID0oUGA分 | 执行者: 花枝鼠 | 耗时: 0s",
+  "duration": 5152,
+  "archivedAt": 1775373955038
+}

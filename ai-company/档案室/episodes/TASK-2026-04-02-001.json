@@ -1,0 +1,19 @@
+{
+  "id": "TASK-2026-04-02-001",
+  "type": "episode",
+  "name": "TASK-2026-04-02-001",
+  "summary": "编写花枝鼠调度脚本，集成 sessions_spawn",
+  "content": "{\n  \"task_id\": \"TASK-2026-04-02-001\",\n  \"from\": \"Sean\",\n  \"dispatcher\": \"花枝鼠\",\n  \"description\": \"编写花枝鼠调度脚本，集成 sessions_spawn\",\n  \"assignees\": [\n    {\n      \"role\": \"程序员\",\n      \"model\": \"codex\",\n      \"subtask\": \"实现调度脚本核心逻辑\"\n    },\n    {\n      \"role\": \"测试员\",\n      \"model\": \"qwen\",\n      \"subtask\": \"编写单元测试\"\n    }\n  ],\n  \"status\": \"completed_with_issues\",\n  \"result\": \"调度脚本已创建，但测试员超时未完成测试\",\n  \"performance\": {\n    \"codex\": {\n      \"status\": \"success\",\n      \"latency_seconds\": 900,\n      \"output_quality\": \"good\",\n      \"error_detail\": null\n    },\n    \"qwen\": {\n      \"status\": \"timeout\",\n      \"latency_seconds\": 3600,\n      \"expected_latency_seconds\": 600,\n      \"output_quality\": \"partial\",\n      \"error_detail\": \"测试用例编写超时，仅完成 50%\"\n    }\n  },\n  \"issues\": [\n    {\n      \"model\": \"qwen\",\n      \"type\": \"timeout\",\n      \"severity\": \"moderate\",\n      \"description\": \"测试员超时 6x 预估时间，仅完成 50% 测试用例\",\n      \"impact\": \"无法验证调度脚本正确性\"\n    }\n  ],\n  \"cost_usd\": 0.15,\n  \"notes\": \"首条任务记录，用于测试执法部追责流程\"\n}",
+  "status": "completed_with_issues",
+  "memory_type": "task",
+  "metadata": {
+    "original_task_id": "TASK-2026-04-02-001",
+    "from": "Sean",
+    "dispatcher": "花枝鼠",
+    "created_at": "2026-04-02T16:00:00+08:00",
+    "completed_at": "2026-04-02T16:30:00+08:00",
+    "cost_usd": 0.15,
+    "complexity": "unknown"
+  },
+  "created_at": "2026-04-02T16:00:00+08:00"
+}

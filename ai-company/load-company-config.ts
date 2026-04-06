@@ -48,7 +48,7 @@ function parseAndValidate(raw: any): CompanyConfig {
         id,
         name: r.name || id,
         role: r.title || id,
-        model: r.model || 'qwen',
+        model: r.model || '',
         capabilities: r.responsibilities || [],
         spawn_config: {
           mode: r.spawn_config?.mode || 'run',
@@ -125,7 +125,7 @@ function parseAndValidate(raw: any): CompanyConfig {
     },
     secretary: {
       name: raw.roles?.huazhishu?.name || '花枝鼠',
-      model: raw.roles?.huazhishu?.model || 'glm-5',
+      model: raw.roles?.huazhishu?.model || '',
     },
     agents,
     model_mapping: modelMapping,
@@ -182,6 +182,16 @@ export function validateConfig(config: CompanyConfig): string[] {
 
   if (!config.agents || config.agents.length === 0) {
     errors.push('缺少 agents 配置');
+  }
+
+  if (!config.secretary?.model || !config.secretary.model.trim()) {
+    errors.push('缺少 secretary.model，请在 company.yaml 中显式配置');
+  }
+
+  for (const agent of config.agents || []) {
+    if (!agent.model || !agent.model.trim()) {
+      errors.push(`Agent ${agent.id} 缺少 model，请在 company.yaml 中显式配置`);
+    }
   }
 
   if (config.budget_rules?.daily_limit_usd <= 0) {

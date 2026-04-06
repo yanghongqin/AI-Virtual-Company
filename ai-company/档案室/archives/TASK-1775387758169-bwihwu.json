@@ -1,0 +1,116 @@
+{
+  "id": "TASK-1775387758169-bwihwu",
+  "title": "@分析师 你好",
+  "input": "@分析师 你好",
+  "type": "medium",
+  "status": "completed",
+  "createdAt": 1775387758169,
+  "updatedAt": 1775387761935,
+  "archived": true,
+  "events": [
+    {
+      "id": "EVT-TASK-1775387758169-bwihwu-001",
+      "taskId": "TASK-1775387758169-bwihwu",
+      "type": "task_created",
+      "timestamp": 1775387758169,
+      "message": "任务已创建: @分析师 你好",
+      "data": {
+        "priority": "medium",
+        "type": "medium"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775387758169-bwihwu-002",
+      "taskId": "TASK-1775387758169-bwihwu",
+      "type": "task_routed",
+      "timestamp": 1775387758680,
+      "message": "任务已路由，类型: medium",
+      "data": {
+        "routedTo": "medium"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775387758169-bwihwu-003",
+      "taskId": "TASK-1775387758169-bwihwu",
+      "type": "agent_assigned",
+      "timestamp": 1775387758981,
+      "agent": "花枝鼠",
+      "message": "已分配给 花枝鼠",
+      "data": {
+        "agent": "花枝鼠"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775387758169-bwihwu-004",
+      "taskId": "TASK-1775387758169-bwihwu",
+      "type": "execution_started",
+      "timestamp": 1775387759998,
+      "agent": "花枝鼠",
+      "message": "花枝鼠 开始执行任务",
+      "data": {
+        "input": "@分析师 你好"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775387758169-bwihwu-005",
+      "taskId": "TASK-1775387758169-bwihwu",
+      "type": "execution_progress",
+      "timestamp": 1775387759359,
+      "agent": "花枝鼠",
+      "message": "正在处理...",
+      "data": {
+        "progress": 50
+      }
+    },
+    {
+      "id": "EVT-TASK-1775387758169-bwihwu-006",
+      "taskId": "TASK-1775387758169-bwihwu",
+      "type": "validation_started",
+      "timestamp": 1775387760877,
+      "agent": "验证器",
+      "message": "开始验证结果"
+    },
+    {
+      "id": "EVT-TASK-1775387758169-bwihwu-007",
+      "taskId": "TASK-1775387758169-bwihwu",
+      "type": "validation_completed",
+      "timestamp": 1775387761179,
+      "agent": "验证器",
+      "message": "验证通过",
+      "data": {
+        "valid": true
+      }
+    },
+    {
+      "id": "EVT-TASK-1775387758169-bwihwu-008",
+      "taskId": "TASK-1775387758169-bwihwu",
+      "type": "task_completed",
+      "timestamp": 1775387761396,
+      "message": "任务执行完成",
+      "data": {
+        "duration": 3010,
+        "agents": [
+          "花枝鼠"
+        ]
+      }
+    },
+    {
+      "id": "EVT-TASK-1775387758169-bwihwu-009",
+      "taskId": "TASK-1775387758169-bwihwu",
+      "type": "task_archived",
+      "timestamp": 1775387761935,
+      "message": "任务已归档",
+      "data": {
+        "archivedAt": 1775387761935
+      }
+    }
+  ],
+  "participatingAgents": [
+    "花枝鼠"
+  ],
+  "currentAgent": "花枝鼠",
+  "result": "任务 \"@分析师 你好\" 已完成。\n\n执行者：花枝鼠\n输入：@分析师 你好\n结果：成功",
+  "summary": "@分析师 你好 | 执行者: 花枝鼠 | 耗时: 0s",
+  "duration": 3010,
+  "archivedAt": 1775387761935
+}

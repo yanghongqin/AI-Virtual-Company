@@ -1,0 +1,116 @@
+{
+  "id": "TASK-1775313970755-zclhyd",
+  "title": "执行流程验证测试",
+  "input": "执行流程验证测试",
+  "type": "testing",
+  "status": "completed",
+  "createdAt": 1775313970755,
+  "updatedAt": 1775313976609,
+  "archived": true,
+  "events": [
+    {
+      "id": "EVT-TASK-1775313970755-zclhyd-001",
+      "taskId": "TASK-1775313970755-zclhyd",
+      "type": "task_created",
+      "timestamp": 1775313970755,
+      "message": "任务已创建: 执行流程验证测试",
+      "data": {
+        "priority": "medium",
+        "type": "testing"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775313970755-zclhyd-002",
+      "taskId": "TASK-1775313970755-zclhyd",
+      "type": "task_routed",
+      "timestamp": 1775313971259,
+      "message": "任务已路由，类型: testing",
+      "data": {
+        "routedTo": "testing"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775313970755-zclhyd-003",
+      "taskId": "TASK-1775313970755-zclhyd",
+      "type": "agent_assigned",
+      "timestamp": 1775313971603,
+      "agent": "测试员",
+      "message": "已分配给 测试员",
+      "data": {
+        "agent": "测试员"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775313970755-zclhyd-004",
+      "taskId": "TASK-1775313970755-zclhyd",
+      "type": "execution_started",
+      "timestamp": 1775313972604,
+      "agent": "测试员",
+      "message": "测试员 开始执行任务",
+      "data": {
+        "input": "执行流程验证测试"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775313970755-zclhyd-005",
+      "taskId": "TASK-1775313970755-zclhyd",
+      "type": "execution_progress",
+      "timestamp": 1775313974105,
+      "agent": "测试员",
+      "message": "正在处理...",
+      "data": {
+        "progress": 50
+      }
+    },
+    {
+      "id": "EVT-TASK-1775313970755-zclhyd-006",
+      "taskId": "TASK-1775313970755-zclhyd",
+      "type": "validation_started",
+      "timestamp": 1775313975607,
+      "agent": "验证器",
+      "message": "开始验证结果"
+    },
+    {
+      "id": "EVT-TASK-1775313970755-zclhyd-007",
+      "taskId": "TASK-1775313970755-zclhyd",
+      "type": "validation_completed",
+      "timestamp": 1775313975908,
+      "agent": "验证器",
+      "message": "验证通过",
+      "data": {
+        "valid": true
+      }
+    },
+    {
+      "id": "EVT-TASK-1775313970755-zclhyd-008",
+      "taskId": "TASK-1775313970755-zclhyd",
+      "type": "task_completed",
+      "timestamp": 1775313976108,
+      "message": "任务执行完成",
+      "data": {
+        "duration": 5153,
+        "agents": [
+          "测试员"
+        ]
+      }
+    },
+    {
+      "id": "EVT-TASK-1775313970755-zclhyd-009",
+      "taskId": "TASK-1775313970755-zclhyd",
+      "type": "task_archived",
+      "timestamp": 1775313976609,
+      "message": "任务已归档",
+      "data": {
+        "archivedAt": 1775313976609
+      }
+    }
+  ],
+  "participatingAgents": [
+    "测试员"
+  ],
+  "currentAgent": "测试员",
+  "result": "## 测试报告\n\n测试任务 \"执行流程验证测试\" 结果：\n\n- 测试用例: 12 个\n- 通过: 12 个\n- 失败: 0 个\n- 覆盖率: 95%",
+  "summary": "执行流程验证测试 | 执行者: 测试员 | 耗时: 0s",
+  "duration": 5153,
+  "archivedAt": 1775313976609
+}

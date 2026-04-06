@@ -9,6 +9,10 @@ import {
   writeRestartSentinel,
 } from "../../infra/restart-sentinel.js";
 import { scheduleGatewaySigusr1Restart } from "../../infra/restart.js";
+import {
+  createRequiresApprovalError,
+  evaluateHighRiskActionSync,
+} from "../../infra/execution-permission-mode.js";
 import { createSubsystemLogger } from "../../logging/subsystem.js";
 import { stringEnum } from "../schema/typebox.js";
 import { type AnyAgentTool, jsonResult, readStringParam } from "./common.js";
@@ -79,7 +83,24 @@ export function createGatewayTool(opts?: {
     execute: async (_toolCallId, args) => {
       const params = args as Record<string, unknown>;
       const action = readStringParam(params, "action", { required: true });
+      const mustApprove = (content: string) => {
+        const permission = evaluateHighRiskActionSync({
+          actionType: "service_restart",
+          content,
+          workingDirectory: process.cwd(),
+          riskLevel: "critical",
+        });
+        if (permission.requiresApproval) {
+          throw createRequiresApprovalError({
+            actionType: "service_restart",
+            content,
+            workingDirectory: process.cwd(),
+            riskLevel: "critical",
+          });
+        }
+      };
       if (action === "restart") {
+        mustApprove("gateway.restart");
         if (!isRestartEnabled(opts?.config)) {
           throw new Error("Gateway restart is disabled (commands.restart=false).");
         }
@@ -177,6 +198,7 @@ export function createGatewayTool(opts?: {
         return jsonResult({ ok: true, result });
       }
       if (action === "config.apply") {
+        mustApprove("gateway.config.apply");
         const { raw, baseHash, sessionKey, note, restartDelayMs } =
           await resolveConfigWriteParams();
         const result = await callGatewayTool("config.apply", gatewayOpts, {
@@ -189,6 +211,7 @@ export function createGatewayTool(opts?: {
         return jsonResult({ ok: true, result });
       }
       if (action === "config.patch") {
+        mustApprove("gateway.config.patch");
         const { raw, baseHash, sessionKey, note, restartDelayMs } =
           await resolveConfigWriteParams();
         const result = await callGatewayTool("config.patch", gatewayOpts, {
@@ -201,6 +224,7 @@ export function createGatewayTool(opts?: {
         return jsonResult({ ok: true, result });
       }
       if (action === "update.run") {
+        mustApprove("gateway.update.run");
         const { sessionKey, note, restartDelayMs } = resolveGatewayWriteMeta();
         const updateTimeoutMs = gatewayOpts.timeoutMs ?? DEFAULT_UPDATE_TIMEOUT_MS;
         const updateGatewayOpts = {

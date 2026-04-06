@@ -6,13 +6,13 @@
         "name": "花枝鼠",
         "default": true,
         "workspace": "/mnt/d/yanghongqin/AI/有意思的项目/AI虚拟公司_v2",
-        "model": "custom-coding-dashscope-aliyuncs-com/glm-5"
+        "model": ""
       },
       {
         "id": "enforcement",
         "name": "执法部",
         "workspace": "/mnt/d/yanghongqin/AI/有意思的项目/AI虚拟公司_v2/执法部",
-        "model": "custom-coding-dashscope-aliyuncs-com/glm-5"
+        "model": ""
       }
     ],
     "bindings": [

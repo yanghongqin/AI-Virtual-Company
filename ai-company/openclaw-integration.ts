@@ -49,7 +49,15 @@ export const OpenClawIntegration = {
     context?: ExecutionContext
   ): Promise<LimitedAgentResult> {
     try {
-      const actualModel = agentConfig.model || 'qwen3.5-plus';
+      const actualModel = (agentConfig.model || '').trim();
+      if (!actualModel) {
+        return {
+          success: false,
+          error: `Agent ${agentConfig.id} 未配置 model，请先在 company.yaml 中配置`,
+          summary: `Spawn skipped: agent ${agentConfig.id} missing model config`,
+          important_lines: [`[CONFIG] Agent ${agentConfig.id} missing model config`],
+        };
+      }
 
       const result = await spawnSubagentDirect(
         {

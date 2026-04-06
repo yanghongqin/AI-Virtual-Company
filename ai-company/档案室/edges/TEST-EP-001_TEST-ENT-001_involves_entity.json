@@ -1,0 +1,7 @@
+{
+  "id": "TEST-EDGE-001",
+  "source_id": "TEST-EP-001",
+  "target_id": "TEST-ENT-001",
+  "relationship": "involves_entity",
+  "edge_text": "test edge"
+}

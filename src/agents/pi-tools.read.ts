@@ -9,6 +9,10 @@ import {
   readFileWithinRoot,
   writeFileWithinRoot,
 } from "../infra/fs-safe.js";
+import {
+  createRequiresApprovalError,
+  evaluateHighRiskActionSync,
+} from "../infra/execution-permission-mode.js";
 import { detectMime } from "../media/mime.js";
 import { sniffMimeFromBase64 } from "../media/sniff-mime-from-base64.js";
 import type { ImageSanitizationLimits } from "./image-sanitization.js";
@@ -536,6 +540,18 @@ function createSandboxWriteOperations(params: SandboxToolParams) {
       await params.bridge.mkdirp({ filePath: dir, cwd: params.root });
     },
     writeFile: async (absolutePath: string, content: string) => {
+      const permission = evaluateHighRiskActionSync({
+        actionType: "file_write",
+        content: `write ${absolutePath}`,
+        workingDirectory: params.root,
+      });
+      if (permission.requiresApproval) {
+        throw createRequiresApprovalError({
+          actionType: "file_write",
+          content: `write ${absolutePath}`,
+          workingDirectory: params.root,
+        });
+      }
       await params.bridge.writeFile({ filePath: absolutePath, cwd: params.root, data: content });
     },
   } as const;
@@ -545,8 +561,21 @@ function createSandboxEditOperations(params: SandboxToolParams) {
   return {
     readFile: (absolutePath: string) =>
       params.bridge.readFile({ filePath: absolutePath, cwd: params.root }),
-    writeFile: (absolutePath: string, content: string) =>
-      params.bridge.writeFile({ filePath: absolutePath, cwd: params.root, data: content }),
+    writeFile: async (absolutePath: string, content: string) => {
+      const permission = evaluateHighRiskActionSync({
+        actionType: "file_write",
+        content: `edit ${absolutePath}`,
+        workingDirectory: params.root,
+      });
+      if (permission.requiresApproval) {
+        throw createRequiresApprovalError({
+          actionType: "file_write",
+          content: `edit ${absolutePath}`,
+          workingDirectory: params.root,
+        });
+      }
+      await params.bridge.writeFile({ filePath: absolutePath, cwd: params.root, data: content });
+    },
     access: async (absolutePath: string) => {
       const stat = await params.bridge.stat({ filePath: absolutePath, cwd: params.root });
       if (!stat) {
@@ -558,6 +587,18 @@ function createSandboxEditOperations(params: SandboxToolParams) {
 
 async function writeHostFile(absolutePath: string, content: string) {
   const resolved = path.resolve(absolutePath);
+  const permission = evaluateHighRiskActionSync({
+    actionType: "file_write",
+    content: `write ${resolved}`,
+    workingDirectory: path.dirname(resolved),
+  });
+  if (permission.requiresApproval) {
+    throw createRequiresApprovalError({
+      actionType: "file_write",
+      content: `write ${resolved}`,
+      workingDirectory: path.dirname(resolved),
+    });
+  }
   await fs.mkdir(path.dirname(resolved), { recursive: true });
   await fs.writeFile(resolved, content, "utf-8");
 }

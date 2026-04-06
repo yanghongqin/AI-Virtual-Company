@@ -1,0 +1,116 @@
+{
+  "id": "TASK-1775392112707-gwpspw",
+  "title": "@程序员 开发",
+  "input": "@程序员 开发",
+  "type": "medium",
+  "status": "completed",
+  "createdAt": 1775392112707,
+  "updatedAt": 1775392118632,
+  "archived": true,
+  "events": [
+    {
+      "id": "EVT-TASK-1775392112707-gwpspw-001",
+      "taskId": "TASK-1775392112707-gwpspw",
+      "type": "task_created",
+      "timestamp": 1775392112707,
+      "message": "任务已创建: @程序员 开发",
+      "data": {
+        "priority": "medium",
+        "type": "medium"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775392112707-gwpspw-002",
+      "taskId": "TASK-1775392112707-gwpspw",
+      "type": "task_routed",
+      "timestamp": 1775392113210,
+      "message": "任务已路由，类型: medium",
+      "data": {
+        "routedTo": "medium"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775392112707-gwpspw-003",
+      "taskId": "TASK-1775392112707-gwpspw",
+      "type": "agent_assigned",
+      "timestamp": 1775392113519,
+      "agent": "花枝鼠",
+      "message": "已分配给 花枝鼠",
+      "data": {
+        "agent": "花枝鼠"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775392112707-gwpspw-004",
+      "taskId": "TASK-1775392112707-gwpspw",
+      "type": "execution_started",
+      "timestamp": 1775392114524,
+      "agent": "花枝鼠",
+      "message": "花枝鼠 开始执行任务",
+      "data": {
+        "input": "@程序员 开发"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775392112707-gwpspw-005",
+      "taskId": "TASK-1775392112707-gwpspw",
+      "type": "execution_progress",
+      "timestamp": 1775392116055,
+      "agent": "花枝鼠",
+      "message": "正在处理...",
+      "data": {
+        "progress": 50
+      }
+    },
+    {
+      "id": "EVT-TASK-1775392112707-gwpspw-006",
+      "taskId": "TASK-1775392112707-gwpspw",
+      "type": "validation_started",
+      "timestamp": 1775392117586,
+      "agent": "验证器",
+      "message": "开始验证结果"
+    },
+    {
+      "id": "EVT-TASK-1775392112707-gwpspw-007",
+      "taskId": "TASK-1775392112707-gwpspw",
+      "type": "validation_completed",
+      "timestamp": 1775392117912,
+      "agent": "验证器",
+      "message": "验证通过",
+      "data": {
+        "valid": true
+      }
+    },
+    {
+      "id": "EVT-TASK-1775392112707-gwpspw-008",
+      "taskId": "TASK-1775392112707-gwpspw",
+      "type": "task_completed",
+      "timestamp": 1775392118129,
+      "message": "任务执行完成",
+      "data": {
+        "duration": 5205,
+        "agents": [
+          "花枝鼠"
+        ]
+      }
+    },
+    {
+      "id": "EVT-TASK-1775392112707-gwpspw-009",
+      "taskId": "TASK-1775392112707-gwpspw",
+      "type": "task_archived",
+      "timestamp": 1775392118632,
+      "message": "任务已归档",
+      "data": {
+        "archivedAt": 1775392118632
+      }
+    }
+  ],
+  "participatingAgents": [
+    "花枝鼠"
+  ],
+  "currentAgent": "花枝鼠",
+  "result": "任务 \"@程序员 开发\" 已完成。\n\n执行者：花枝鼠\n输入：@程序员 开发\n结果：成功",
+  "summary": "@程序员 开发 | 执行者: 花枝鼠 | 耗时: 0s",
+  "duration": 5205,
+  "archivedAt": 1775392118632
+}

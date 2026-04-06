@@ -121,3 +121,18 @@ dist/protocol.schema.json
 
 # Synthing
 **/.stfolder/
+
+# Runtime files
+.runtime/
+.openclaw/
+*.log
+logs/
+
+# Task files
+**/tasks/*.json
+
+# Temporary files
+temp_*/
+*.tmp
+*.temp
+

@@ -1,0 +1,15 @@
+{
+  "id": "entity-model-qwen",
+  "type": "entity",
+  "name": "qwen",
+  "summary": "model类型的实体：qwen",
+  "content": "model: qwen",
+  "memory_type": "entity",
+  "canonical_name": "qwen",
+  "entity_type": "model",
+  "metadata": {
+    "entity_type": "model",
+    "entity_name": "qwen"
+  },
+  "created_at": "2026-04-04T10:42:30.219Z"
+}

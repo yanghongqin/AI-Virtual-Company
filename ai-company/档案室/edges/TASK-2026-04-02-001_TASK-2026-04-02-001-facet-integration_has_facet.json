@@ -1,0 +1,8 @@
+{
+  "id": "TASK-2026-04-02-001_TASK-2026-04-02-001-facet-integration_has_facet",
+  "source_id": "TASK-2026-04-02-001",
+  "target_id": "TASK-2026-04-02-001-facet-integration",
+  "relationship": "has_facet",
+  "edge_text": "包含维度",
+  "weight": 1
+}

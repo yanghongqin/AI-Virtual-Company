@@ -321,7 +321,12 @@ export class Orchestrator {
     // V1 简化：根据结果长度估算
     const tokenEstimate = result.length / 4; // 粗略估算
     const config = loadCompanyConfig();
-    const modelConfig = config.model_mapping[agentId] || config.model_mapping['qwen3.5-plus'];
+    const agentConfig = config.agents.find((a: AgentConfig) => a.id === agentId);
+    const modelKey = (agentConfig?.model || '').trim();
+    const modelConfig = modelKey ? config.model_mapping[modelKey] : undefined;
+    if (!modelConfig) {
+      return 0;
+    }
     return tokenEstimate * (modelConfig.cost_per_1k_tokens / 1000);
   }
 

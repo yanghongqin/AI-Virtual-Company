@@ -1,0 +1,8 @@
+{
+  "id": "TASK-2026-04-02-001_entity-agent-程序员_involves_entity",
+  "source_id": "TASK-2026-04-02-001",
+  "target_id": "entity-agent-程序员",
+  "relationship": "involves_entity",
+  "edge_text": "涉及实体",
+  "weight": 1
+}

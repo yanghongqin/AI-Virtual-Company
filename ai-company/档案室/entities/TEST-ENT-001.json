@@ -1,0 +1,12 @@
+{
+  "id": "TEST-ENT-001",
+  "type": "entity",
+  "name": "测试实体",
+  "canonical_name": "test-entity",
+  "entity_type": "test",
+  "content": "这是一个测试用的 Entity",
+  "metadata": {
+    "test": true
+  },
+  "created_at": "2026-04-04T18:00:00+08:00"
+}

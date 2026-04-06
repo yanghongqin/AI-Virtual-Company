@@ -6,6 +6,10 @@ import { Type } from "@sinclair/typebox";
 import { openBoundaryFile, type BoundaryFileOpenResult } from "../infra/boundary-file-read.js";
 import { writeFileWithinRoot } from "../infra/fs-safe.js";
 import { PATH_ALIAS_POLICIES, type PathAliasPolicy } from "../infra/path-alias-guards.js";
+import {
+  createRequiresApprovalError,
+  evaluateHighRiskActionSync,
+} from "../infra/execution-permission-mode.js";
 import { applyUpdateHunk } from "./apply-patch-update.js";
 import { toRelativeSandboxPath, resolvePathFromInput } from "./path-policy.js";
 import { assertSandboxPath } from "./sandbox-paths.js";
@@ -151,6 +155,18 @@ export async function applyPatch(
     }
 
     if (hunk.kind === "add") {
+      const permission = evaluateHighRiskActionSync({
+        actionType: "file_write",
+        content: `add ${hunk.path}`,
+        workingDirectory: options.cwd,
+      });
+      if (permission.requiresApproval) {
+        throw createRequiresApprovalError({
+          actionType: "file_write",
+          content: `add ${hunk.path}`,
+          workingDirectory: options.cwd,
+        });
+      }
       const target = await resolvePatchPath(hunk.path, options);
       await ensureDir(target.resolved, fileOps);
       await fileOps.writeFile(target.resolved, hunk.contents);
@@ -159,6 +175,20 @@ export async function applyPatch(
     }
 
     if (hunk.kind === "delete") {
+      const permission = evaluateHighRiskActionSync({
+        actionType: "file_delete",
+        content: `delete ${hunk.path}`,
+        workingDirectory: options.cwd,
+        riskLevel: "critical",
+      });
+      if (permission.requiresApproval) {
+        throw createRequiresApprovalError({
+          actionType: "file_delete",
+          content: `delete ${hunk.path}`,
+          workingDirectory: options.cwd,
+          riskLevel: "critical",
+        });
+      }
       const target = await resolvePatchPath(hunk.path, options, PATH_ALIAS_POLICIES.unlinkTarget);
       await fileOps.remove(target.resolved);
       recordSummary(summary, seen, "deleted", target.display);
@@ -166,6 +196,18 @@ export async function applyPatch(
     }
 
     const target = await resolvePatchPath(hunk.path, options);
+    const permission = evaluateHighRiskActionSync({
+      actionType: "file_write",
+      content: `update ${hunk.path}`,
+      workingDirectory: options.cwd,
+    });
+    if (permission.requiresApproval) {
+      throw createRequiresApprovalError({
+        actionType: "file_write",
+        content: `update ${hunk.path}`,
+        workingDirectory: options.cwd,
+      });
+    }
     const applied = await applyUpdateHunk(target.resolved, hunk.chunks, {
       readFile: (path) => fileOps.readFile(path),
     });

@@ -1,0 +1,8 @@
+{
+  "id": "TASK-2026-04-02-002_TASK-2026-04-02-002-facet-testing_has_facet",
+  "source_id": "TASK-2026-04-02-002",
+  "target_id": "TASK-2026-04-02-002-facet-testing",
+  "relationship": "has_facet",
+  "edge_text": "包含维度",
+  "weight": 1
+}

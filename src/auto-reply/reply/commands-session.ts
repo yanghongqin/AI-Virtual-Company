@@ -11,6 +11,10 @@ import {
   setThreadBindingMaxAgeBySessionKey,
 } from "../../discord/monitor/thread-bindings.js";
 import { logVerbose } from "../../globals.js";
+import {
+  createRequiresApprovalError,
+  evaluateHighRiskActionSync,
+} from "../../infra/execution-permission-mode.js";
 import { scheduleGatewaySigusr1Restart, triggerOpenClawRestart } from "../../infra/restart.js";
 import { loadCostUsageSummary, loadSessionCostSummary } from "../../infra/session-cost-usage.js";
 import { formatTokenCount, formatUsd } from "../../utils/usage-format.js";
@@ -438,6 +442,20 @@ export const handleRestartCommand: CommandHandler = async (params, allowTextComm
         text: "⚠️ /restart is disabled (commands.restart=false).",
       },
     };
+  }
+  const permission = evaluateHighRiskActionSync({
+    actionType: "service_restart",
+    content: "/restart",
+    workingDirectory: process.cwd(),
+    riskLevel: "critical",
+  });
+  if (permission.requiresApproval) {
+    throw createRequiresApprovalError({
+      actionType: "service_restart",
+      content: "/restart",
+      workingDirectory: process.cwd(),
+      riskLevel: "critical",
+    });
   }
   const hasSigusr1Listener = process.listenerCount("SIGUSR1") > 0;
   if (hasSigusr1Listener) {

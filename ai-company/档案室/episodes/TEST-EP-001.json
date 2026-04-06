@@ -1,0 +1,13 @@
+{
+  "id": "TEST-EP-001",
+  "type": "episode",
+  "name": "集成测试 Episode",
+  "summary": "用于集成测试的 Episode",
+  "content": "这是一个测试用的 Episode，用于验证存储层功能",
+  "status": "testing",
+  "memory_type": "episodic",
+  "metadata": {
+    "test": true
+  },
+  "created_at": "2026-04-04T18:00:00+08:00"
+}

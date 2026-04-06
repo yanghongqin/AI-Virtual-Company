@@ -1,0 +1,13 @@
+{
+  "id": "TASK-2026-04-02-002-facet-testing",
+  "type": "facet",
+  "name": "testing",
+  "summary": "TASK-2026-04-02-002 的testing维度",
+  "content": "任务 TASK-2026-04-02-002 涉及testing维度。原始描述：测试花枝鼠调度脚本功能",
+  "memory_type": "facet",
+  "metadata": {
+    "facet_type": "testing",
+    "task_id": "TASK-2026-04-02-002"
+  },
+  "created_at": "2026-04-02T16:27:27.263174"
+}

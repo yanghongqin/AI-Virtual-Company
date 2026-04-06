@@ -1,0 +1,15 @@
+{
+  "id": "entity-agent-程序员",
+  "type": "entity",
+  "name": "程序员",
+  "summary": "agent类型的实体：程序员",
+  "content": "agent: 程序员",
+  "memory_type": "entity",
+  "canonical_name": "程序员",
+  "entity_type": "agent",
+  "metadata": {
+    "entity_type": "agent",
+    "entity_name": "程序员"
+  },
+  "created_at": "2026-04-04T10:42:30.219Z"
+}

@@ -1,0 +1,116 @@
+{
+  "id": "TASK-1775387766505-uodo8l",
+  "title": "@程序员 你好",
+  "input": "@程序员 你好",
+  "type": "medium",
+  "status": "completed",
+  "createdAt": 1775387766506,
+  "updatedAt": 1775387772336,
+  "archived": true,
+  "events": [
+    {
+      "id": "EVT-TASK-1775387766505-uodo8l-001",
+      "taskId": "TASK-1775387766505-uodo8l",
+      "type": "task_created",
+      "timestamp": 1775387766506,
+      "message": "任务已创建: @程序员 你好",
+      "data": {
+        "priority": "medium",
+        "type": "medium"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775387766505-uodo8l-002",
+      "taskId": "TASK-1775387766505-uodo8l",
+      "type": "task_routed",
+      "timestamp": 1775387767007,
+      "message": "任务已路由，类型: medium",
+      "data": {
+        "routedTo": "medium"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775387766505-uodo8l-003",
+      "taskId": "TASK-1775387766505-uodo8l",
+      "type": "agent_assigned",
+      "timestamp": 1775387767313,
+      "agent": "花枝鼠",
+      "message": "已分配给 花枝鼠",
+      "data": {
+        "agent": "花枝鼠"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775387766505-uodo8l-004",
+      "taskId": "TASK-1775387766505-uodo8l",
+      "type": "execution_started",
+      "timestamp": 1775387768318,
+      "agent": "花枝鼠",
+      "message": "花枝鼠 开始执行任务",
+      "data": {
+        "input": "@程序员 你好"
+      }
+    },
+    {
+      "id": "EVT-TASK-1775387766505-uodo8l-005",
+      "taskId": "TASK-1775387766505-uodo8l",
+      "type": "execution_progress",
+      "timestamp": 1775387769822,
+      "agent": "花枝鼠",
+      "message": "正在处理...",
+      "data": {
+        "progress": 50
+      }
+    },
+    {
+      "id": "EVT-TASK-1775387766505-uodo8l-006",
+      "taskId": "TASK-1775387766505-uodo8l",
+      "type": "validation_started",
+      "timestamp": 1775387771329,
+      "agent": "验证器",
+      "message": "开始验证结果"
+    },
+    {
+      "id": "EVT-TASK-1775387766505-uodo8l-007",
+      "taskId": "TASK-1775387766505-uodo8l",
+      "type": "validation_completed",
+      "timestamp": 1775387771633,
+      "agent": "验证器",
+      "message": "验证通过",
+      "data": {
+        "valid": true
+      }
+    },
+    {
+      "id": "EVT-TASK-1775387766505-uodo8l-008",
+      "taskId": "TASK-1775387766505-uodo8l",
+      "type": "task_completed",
+      "timestamp": 1775387771835,
+      "message": "任务执行完成",
+      "data": {
+        "duration": 5127,
+        "agents": [
+          "花枝鼠"
+        ]
+      }
+    },
+    {
+      "id": "EVT-TASK-1775387766505-uodo8l-009",
+      "taskId": "TASK-1775387766505-uodo8l",
+      "type": "task_archived",
+      "timestamp": 1775387772336,
+      "message": "任务已归档",
+      "data": {
+        "archivedAt": 1775387772336
+      }
+    }
+  ],
+  "participatingAgents": [
+    "花枝鼠"
+  ],
+  "currentAgent": "花枝鼠",
+  "result": "任务 \"@程序员 你好\" 已完成。\n\n执行者：花枝鼠\n输入：@程序员 你好\n结果：成功",
+  "summary": "@程序员 你好 | 执行者: 花枝鼠 | 耗时: 0s",
+  "duration": 5127,
+  "archivedAt": 1775387772336
+}
